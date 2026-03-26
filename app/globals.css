@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  --dpd-red: #E60012;
+  --dpd-dark: #111111;
+  --dpd-white: #FFFFFF;
+  --background: var(--dpd-white);
+  --foreground: var(--dpd-dark);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.placeholder {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, rgba(230, 0, 18, 0.08), transparent 50%),
+    radial-gradient(circle at 20% 20%, rgba(17, 17, 17, 0.04), transparent 45%),
+    var(--dpd-white);
+}
+
+.placeholder__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 0, 18, 0.35) 0%, rgba(230, 0, 18, 0) 70%);
+  filter: blur(6px);
+  opacity: 0.6;
+  animation: float 10s ease-in-out infinite;
+}
+
+.glow--one {
+  top: -140px;
+  left: -120px;
+}
+
+.glow--two {
+  bottom: -160px;
+  right: -120px;
+  animation-delay: 1.5s;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 0, 18, 0.18);
+  animation: spin 26s linear infinite;
+}
+
+.ring--one {
+  width: 520px;
+  height: 520px;
+  top: -220px;
+  right: -200px;
+}
+
+.ring--two {
+  width: 360px;
+  height: 360px;
+  bottom: -160px;
+  left: -120px;
+  animation-direction: reverse;
+}
+
+.placeholder__card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  padding: 3rem 3.5rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(230, 0, 18, 0.16);
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.12);
+  backdrop-filter: blur(12px);
+  max-width: 520px;
+}
+
+.placeholder h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dpd-red);
+}
+
+.placeholder p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: rgba(17, 17, 17, 0.78);
+}
+
+.placeholder__feature {
+  min-height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder__feature-text {
+  font-size: 0.95rem;
+  color: rgba(17, 17, 17, 0.65);
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(230, 0, 18, 0.08);
+  border: 1px solid rgba(230, 0, 18, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: min(100%, 360px);
+}
+
+.spinner {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--dpd-red),
+    rgba(230, 0, 18, 0.3) 40%,
+    rgba(17, 17, 17, 0.25) 70%,
+    rgba(230, 0, 18, 0.2) 100%
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 0);
+  box-shadow: inset 0 0 12px rgba(230, 0, 18, 0.15);
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .placeholder__card {
+    padding: 2.5rem 2rem;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(20px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
